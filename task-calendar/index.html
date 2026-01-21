@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务日历 - 高效管理您的每日任务</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>任务日历</h1>
+            </div>
+            
+            <div class="date-navigation">
+                <div class="year-nav">
+                    <button class="nav-btn outer" id="prev-year">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="year-display" id="current-year">2023</div>
+                    <button class="nav-btn outer" id="next-year">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="month-nav">
+                    <button class="nav-btn" id="prev-month">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="month-display" id="current-month">十月</div>
+                    <button class="nav-btn" id="next-month">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="user-section">
+                <button class="login-btn" id="login-button">
+                    <i class="fas fa-user"></i> 登录
+                </button>
+            </div>
+        </header>
+        
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 日历区域 -->
+            <section class="calendar-section">
+                <div class="weekdays">
+                    <div>周日</div>
+                    <div>周一</div>
+                    <div>周二</div>
+                    <div>周三</div>
+                    <div>周四</div>
+                    <div>周五</div>
+                    <div>周六</div>
+                </div>
+                
+                <div class="calendar" id="calendar">
+                    <!-- 日历日期将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 任务列表区域 -->
+            <section class="tasks-section">
+                <h2 class="section-title">今日任务</h2>
+                
+                <div class="selected-date-info">
+                    <div class="selected-date" id="selected-date">2023年10月26日 星期四</div>
+                    <div class="task-count">共 <span id="task-count">0</span> 个任务</div>
+                </div>
+                
+                <div class="tasks-container" id="tasks-container">
+                    <div class="no-tasks">
+                        <i class="fas fa-tasks" style="font-size: 3rem; margin-bottom: 15px; color: #ccc; display: block;"></i>
+                        <p>今天还没有任务<br>点击左侧日历中的日期格子添加任务</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 登录弹窗 -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>登录以保存任务</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="login-message">您正在尝试编辑任务，但当前未登录。登录后可以保存您的任务并跨设备同步。</p>
+                
+                <div class="qrcode-container">
+                    <div class="qrcode">
+                        <i class="fas fa-qrcode" style="font-size: 4rem; color: #999;"></i>
+                    </div>
+                    <p>使用微信扫码登录</p>
+                </div>
+                
+                <div class="login-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>使用微信扫描上方二维码</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>在手机上确认登录</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>绑定您的手机号码</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 任务提示工具 -->
+    <div class="task-tooltip" id="task-tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
